@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>بلوچ پینگ | سرویس کاهش پینگ و وایرگارد گیمینگ</title>
-  <meta name="description" content="سرویس کاهش پینگ و سرورهای اختصاصی گیمینگ بلوچ پینگ — اشتراک نامحدود VIP DNS و وایرگارد گیمینگ ترکیه و ایران با دانلود مستقیم اندروید." />
+  <title>بلوچ پینگ | سرویس کاهش پینگ DNS و وایرگارد گیمینگ</title>
+  <meta name="description" content="خرید اشتراک نامحدود VIP DNS و وایرگارد گیمینگ ترکیه و ایران برای تمام بازی‌های آنلاین همراه با دانلود مستقیم اپلیکیشن اندروید بلوچ پینگ." />
   <meta name="theme-color" content="#07090C" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230B0F14' stroke='%2310D981' stroke-opacity='.5'/%3E%3Cpath fill='%2310D981' d='M9 11h11.5c3.5 0 6 2 6 5.2 0 2.1-1.1 3.7-2.9 4.5 2.3.8 3.6 2.5 3.6 5 0 3.7-2.7 6-6.6 6H9V11zm5 4.2v4.1h5.3c1.4 0 2.3-.8 2.3-2.1s-.9-2-2.3-2H14zm0 8v4.3h5.8c1.5 0 2.5-.8 2.5-2.2 0-1.3-1-2.1-2.5-2.1H14z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -12,8 +12,8 @@
   <style>
     :root, html[data-accent="emerald"] {
       --bg: #07090C;
-      --surface: #0F1318;
-      --surface-2: #151B23;
+      --surface: #0E1217;
+      --surface-2: #141A22;
       --border: rgba(255, 255, 255, 0.08);
       --accent: #10D981;
       --accent-2: #059669;
@@ -22,6 +22,8 @@
       --text: #F8FAFC;
       --muted: #8E9BAE;
       --dim: #5A6678;
+      --wg: #E11D48;
+      --wg-rgb: 225, 29, 72;
     }
     html[data-accent="gold"] {
       --accent: #F5B700;
@@ -49,7 +51,7 @@
       font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -60,18 +62,17 @@
       unicode-bidi: isolate;
     }
 
-    /* Crisp Grid Background */
+    /* Clean Grid Background */
     .bg-grid {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(640px 440px at 50% 8%, rgba(var(--accent-rgb), 0.13), transparent 72%),
-        radial-gradient(500px 380px at 15% 65%, rgba(var(--accent-rgb), 0.05), transparent 75%),
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: auto, auto, 38px 38px, 38px 38px;
+        radial-gradient(620px 420px at 50% 6%, rgba(var(--accent-rgb), 0.12), transparent 72%),
+        linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+      background-size: auto, 38px 38px, 38px 38px;
     }
 
     main { width: 100%; overflow-x: clip; }
@@ -79,17 +80,17 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* Floating Header with Bottom Progress Line */
+    /* Header */
     header { position: sticky; top: 0; z-index: 70; padding: 10px 12px 0; width: 100%; }
     .nav-bar {
       position: relative;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       height: 58px;
       padding: 0 12px;
@@ -111,7 +112,6 @@
       height: 2.5px;
       width: 0%;
       background: linear-gradient(270deg, var(--accent), #34D399, #38BDF8);
-      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
       transition: width 0.08s linear;
     }
     .nav-brand {
@@ -146,7 +146,7 @@
     .icon-btn:hover { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.1); }
     .icon-btn.gear { color: var(--accent); }
 
-    /* Slide-out Drawer (Strictly hidden when closed) */
+    /* Slide-out Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -179,12 +179,7 @@
       transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
     }
-    .drawer.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(0);
-    }
+    .drawer.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
 
     .drawer-head {
       display: flex;
@@ -247,7 +242,7 @@
       flex-shrink: 0;
     }
 
-    /* Pills & Headings */
+    /* Common UI */
     .pill-tag {
       display: inline-flex;
       align-items: center;
@@ -271,12 +266,11 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    section { padding: 42px 0; scroll-margin-top: 72px; width: 100%; }
-    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 26px; }
-    .sec-head h2 { font-size: clamp(1.4rem, 5vw, 2.1rem); font-weight: 900; line-height: 1.3; margin-bottom: 8px; }
+    section { padding: 40px 0; scroll-margin-top: 72px; width: 100%; }
+    .sec-head { text-align: center; max-width: 600px; margin: 0 auto 24px; }
+    .sec-head h2 { font-size: clamp(1.4rem, 5vw, 2.05rem); font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 0.86rem; }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -297,7 +291,7 @@
     .btn-accent {
       background: var(--accent);
       color: var(--btn-txt);
-      box-shadow: 0 8px 26px rgba(var(--accent-rgb), 0.26);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.25);
     }
     .btn-accent:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-dark {
@@ -307,11 +301,11 @@
     }
     .btn-dark:hover { background: #1A212C; border-color: rgba(var(--accent-rgb), 0.35); }
 
-    /* HERO SECTION */
-    .hero { padding: 22px 0 28px; }
+    /* HERO */
+    .hero { padding: 20px 0 24px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: center; }
 
-    /* Zero-Overlap Orbital Ping Visual */
+    /* Live Ping Visual (WireGuard + Gray DNS + All Games + All Devices) */
     .hero-visual {
       position: relative;
       width: 100%;
@@ -331,7 +325,7 @@
       width: 196px;
       padding: 15px 14px 13px;
       border-radius: 20px;
-      background: rgba(16, 21, 28, 0.94);
+      background: rgba(14, 18, 24, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(var(--accent-rgb), 0.28);
@@ -352,7 +346,7 @@
       font-weight: 900;
       line-height: 1.08;
       color: var(--accent);
-      text-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35);
+      text-shadow: 0 0 24px rgba(var(--accent-rgb), 0.32);
     }
     .ping-sub { font-size: 0.7rem; color: var(--muted); margin-bottom: 10px; }
     .ping-bar-track {
@@ -394,17 +388,36 @@
       gap: 5px;
     }
     .sat-circle {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: #131820;
+      background: #10141B;
       border: 1px solid rgba(255, 255, 255, 0.12);
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
       overflow: hidden;
     }
-    .sat-circle img { width: 100%; height: 100%; object-fit: cover; }
+    /* Black background + Gray DNS Changer icon */
+    .sat-dns {
+      background: #050608;
+      border: 1.5px solid #6B7280;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .dns-badge-txt {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      color: #9CA3AF;
+      direction: ltr;
+    }
+    /* WireGuard authentic dark crimson circle */
+    .sat-wg {
+      background: radial-gradient(circle at 35% 30%, #B91C1C, #7F1D1D 72%, #450A0A);
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+    }
+
     .sat-lbl {
       font-size: 0.65rem;
       font-weight: 700;
@@ -415,7 +428,6 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    /* 4 clean corners — guaranteed zero collision on any phone width */
     .sat-tr { top: 0; right: 4px; }
     .sat-tl { top: 0; left: 4px; }
     .sat-br { bottom: 0; right: 4px; }
@@ -423,8 +435,8 @@
 
     /* Hero Copy */
     .hero-copy { text-align: right; min-width: 0; }
-    .hero-eyebrow { font-size: 0.85rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
-    .hero h1 { font-size: clamp(2.1rem, 8.5vw, 3.5rem); font-weight: 900; line-height: 1.22; margin-bottom: 12px; }
+    .hero-eyebrow { font-size: 0.84rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(2rem, 8vw, 3.35rem); font-weight: 900; line-height: 1.24; margin-bottom: 12px; }
     .hero h1 span { color: var(--accent); display: block; }
     .hero-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; max-width: 540px; }
     .hero-desc strong { color: var(--text); }
@@ -446,153 +458,226 @@
     }
     .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Stats Box */
-    .stats-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 14px;
+    /* ===== REDESIGNED SALES / PLANS SECTION ===== */
+    .plans-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 12px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
     }
-    .stat-item { text-align: center; min-width: 0; }
-    .stat-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      margin: 0 auto 8px;
-      display: grid;
-      place-items: center;
-    }
-    .ico-cyan { background: rgba(6, 182, 212, 0.14); color: #22D3EE; }
-    .ico-green { background: rgba(16, 217, 129, 0.14); color: #10D981; }
-    .ico-amber { background: rgba(245, 158, 11, 0.14); color: #F59E0B; }
-    .ico-purple { background: rgba(139, 92, 246, 0.16); color: #A78BFA; }
-    .stat-val { font-size: 1.45rem; font-weight: 900; color: var(--accent); line-height: 1.15; }
-    .stat-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
 
-    /* Feature Cards */
-    .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 18px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feat-card:hover { border-color: rgba(var(--accent-rgb), 0.32); transform: translateY(-2px); }
-    .feat-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-    .feat-card h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; }
-    .feat-card p { font-size: 0.84rem; color: var(--muted); }
-
-    /* 3 Steps */
-    .steps-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .step-card {
+    .shop-card {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 18px 22px;
-      text-align: center;
-      overflow: hidden;
-    }
-    .step-wm {
-      position: absolute;
-      top: 10px;
-      left: 18px;
-      font-size: 3.4rem;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.045);
-      line-height: 1;
-      pointer-events: none;
-    }
-    .step-card .feat-ico { margin: 0 auto 12px; }
-    .step-card h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; }
-    .step-card p { font-size: 0.84rem; color: var(--muted); }
-
-    /* PLANS (Two-Tone Cards) */
-    .plans-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: stretch; }
-    .plan-card {
-      background: #0D1116;
+      background: #0C1016;
       border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
-      min-width: 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
     }
-    .plan-card.vip { border-color: rgba(16, 217, 129, 0.36); }
-    .plan-card.wg { border-color: rgba(56, 189, 248, 0.36); }
+    .shop-card.dns-card { border-color: rgba(var(--accent-rgb), 0.34); }
+    .shop-card.wg-card { border-color: rgba(244, 63, 94, 0.36); }
 
-    .plan-head { padding: 20px 18px 18px; border-bottom: 1px solid var(--border); }
-    .plan-card.vip .plan-head { background: linear-gradient(155deg, rgba(16, 217, 129, 0.14), rgba(15, 19, 24, 0.96) 72%); }
-    .plan-card.wg .plan-head { background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(15, 19, 24, 0.96) 72%); }
-
-    .plan-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .plan-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .plan-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      flex-shrink: 0;
+    .shop-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
     }
-    .plan-name { font-size: 1.12rem; font-weight: 900; line-height: 1.2; }
-    .plan-en { font-size: 0.72rem; color: var(--muted); font-weight: 700; direction: ltr; display: block; text-align: right; }
-    .plan-chip { font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
-    .plan-chip.green { background: rgba(16, 217, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 217, 129, 0.34); }
-    .plan-chip.blue { background: rgba(56, 189, 248, 0.16); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.34); }
+    .shop-card.dns-card::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+    .shop-card.wg-card::before { background: linear-gradient(90deg, transparent, #F43F5E, #FB7185, transparent); }
 
-    .plan-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .plan-price-num { font-size: 2.15rem; font-weight: 900; color: #FFFFFF; line-height: 1; }
-    .plan-price-unit { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    .shop-head {
+      padding: 20px 18px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .shop-card.dns-card .shop-head {
+      background: radial-gradient(340px 180px at 85% 0%, rgba(var(--accent-rgb), 0.14), transparent 72%);
+    }
+    .shop-card.wg-card .shop-head {
+      background: radial-gradient(340px 180px at 85% 0%, rgba(244, 63, 94, 0.14), transparent 72%);
+    }
 
-    .plan-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-
-    /* WireGuard Volume Selector */
-    .gb-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+    .shop-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 16px;
     }
-    .gb-head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .gb-head b { color: #38BDF8; }
-    .gb-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    .gb-pill {
-      padding: 7px 2px;
-      border-radius: 9px;
+    .shop-title-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .shop-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .shop-icon.dns {
+      background: #050608;
+      border: 1.5px solid #6B7280;
+    }
+    .shop-icon.wg {
+      background: linear-gradient(145deg, #B91C1C, #7F1D1D);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+    .shop-name { font-size: 1.12rem; font-weight: 900; line-height: 1.25; }
+    .shop-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .shop-tag {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .shop-tag.dns { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.34); }
+    .shop-tag.wg { background: rgba(244, 63, 94, 0.14); color: #FB7185; border: 1px solid rgba(244, 63, 94, 0.34); }
+
+    /* Price Banner */
+    .price-banner {
+      background: rgba(5, 7, 10, 0.72);
       border: 1px solid var(--border);
-      background: #0A0D12;
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .price-main { display: flex; align-items: baseline; gap: 6px; }
+    .price-val { font-size: 1.85rem; font-weight: 900; color: #FFFFFF; line-height: 1; }
+    .price-cur { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .price-note {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .shop-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* 2x2 Key Specs Matrix */
+    .spec-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .spec-cell {
+      background: #121720;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .spec-k { font-size: 0.68rem; color: var(--muted); display: block; }
+    .spec-v { font-size: 0.82rem; font-weight: 800; color: var(--text); }
+
+    /* WireGuard Interactive Configurator */
+    .wg-config {
+      background: #11151E;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cfg-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .cfg-row-head b { color: #FB7185; }
+
+    .srv-toggle-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .srv-opt {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090C11;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       transition: 0.16s;
     }
-    .gb-pill.active { background: rgba(56, 189, 248, 0.18); border-color: #38BDF8; color: #E0F2FE; }
+    .srv-opt.active {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: #F43F5E;
+      color: #FFE4E6;
+    }
 
-    .plan-feats { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; flex: 1; }
-    .plan-feats li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: #DCE3EC; font-weight: 600; line-height: 1.55; }
-    .pf-ico { width: 20px; height: 20px; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .gb-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .gb-opt {
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090C11;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+    .gb-opt.active {
+      background: #F43F5E;
+      border-color: #F43F5E;
+      color: #FFFFFF;
+    }
 
-    .plan-cta {
+    /* Clean Checklist */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+    .check-list li svg { flex-shrink: 0; margin-top: 3px; }
+    .dns-card .check-list li svg { color: var(--accent); }
+    .wg-card .check-list li svg { color: #FB7185; }
+
+    /* Buy CTA */
+    .buy-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px 16px;
       border-radius: 13px;
       font-size: 0.9rem;
       font-weight: 900;
@@ -601,13 +686,57 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: filter 0.18s, transform 0.16s;
+      transition: transform 0.16s, filter 0.18s;
     }
-    .plan-cta:hover { filter: brightness(0.95); transform: translateY(-1px); }
-    .plan-cta.mint { background: #D1FAE5; color: #052E1E; }
-    .plan-cta.ice { background: #CFFAFE; color: #082F49; }
+    .buy-btn:active { transform: scale(0.98); }
+    .buy-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .buy-btn.dns {
+      background: var(--accent);
+      color: var(--btn-txt);
+      box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.24);
+    }
+    .buy-btn.wg {
+      background: linear-gradient(95deg, #F43F5E, #E11D48);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.28);
+    }
 
-    /* Server Status List (1-col clean on mobile, multi-col on desktop) */
+    .order-info-bar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .order-info-bar a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    /* Stats Strip */
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 10px;
+    }
+    .stat-item { text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--accent); line-height: 1.2; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* Server List */
     .srv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .srv-card {
       background: var(--surface);
@@ -622,7 +751,6 @@
     }
     .srv-l { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .srv-flag { width: 32px; height: 22px; border-radius: 5px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.12); }
-    .srv-info { min-width: 0; }
     .srv-name { font-size: 0.88rem; font-weight: 800; line-height: 1.3; }
     .srv-type { font-size: 0.72rem; color: var(--muted); }
     .srv-ms {
@@ -637,84 +765,44 @@
       flex-shrink: 0;
     }
 
-    /* Games Marquee (Contained cleanly inside viewport) */
-    .games-wrap {
-      width: 100%;
-      overflow: hidden;
-      direction: ltr;
-      margin-bottom: 10px;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    }
-    .games-track { display: flex; width: max-content; gap: 12px; animation: slideGames 30s linear infinite; }
-    .games-wrap:hover .games-track { animation-play-state: paused; }
-    @keyframes slideGames { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .g-card {
-      position: relative;
-      width: 166px;
-      height: 106px;
-      border-radius: 15px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
-    .g-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-    .g-cap {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 18px 8px 7px;
-      background: linear-gradient(transparent, rgba(7, 9, 12, 0.94));
-      font-size: 0.74rem;
-      font-weight: 900;
-      color: #fff;
-      text-align: center;
-    }
-
-    /* Reviews */
-    .rev-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .rev-card {
-      position: relative;
+    /* All Games Support Banner */
+    .games-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px 18px;
+      text-align: center;
     }
-    .rev-quote-bg {
-      position: absolute;
-      top: 8px;
-      left: 16px;
-      font-size: 3.8rem;
-      font-family: Georgia, serif;
-      line-height: 1;
-      color: rgba(var(--accent-rgb), 0.14);
-      pointer-events: none;
+    .games-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
     }
-    .stars { color: #FBBF24; font-size: 0.92rem; letter-spacing: 2px; margin-bottom: 8px; }
-    .rev-text { font-size: 0.86rem; color: #DCE3EC; margin-bottom: 16px; }
-    .rev-foot { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .rev-av {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--btn-txt);
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+    .g-pill {
+      padding: 7px 13px;
+      border-radius: 11px;
+      background: #131821;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #DCE3EC;
     }
-    .rev-user { font-size: 0.84rem; font-weight: 800; direction: ltr; text-align: right; }
-    .rev-isp { font-size: 0.72rem; color: var(--muted); }
+    .g-pill.all {
+      border-color: rgba(var(--accent-rgb), 0.36);
+      background: rgba(var(--accent-rgb), 0.10);
+      color: var(--accent);
+    }
 
     /* Download Card */
     .dl-card {
-      background: linear-gradient(160deg, #131922, #0C1016);
+      background: linear-gradient(160deg, #121821, #0B0F15);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 24px 18px;
     }
-    .dl-card h2 { font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 900; margin-bottom: 8px; }
+    .dl-card h2 { font-size: clamp(1.38rem, 5vw, 1.85rem); font-weight: 900; margin-bottom: 8px; }
     .dl-card > p { color: var(--muted); font-size: 0.86rem; margin-bottom: 18px; }
     .dl-platforms {
       display: grid;
@@ -725,8 +813,8 @@
     .plat-box {
       background: #161C25;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 10px;
+      border-radius: 15px;
+      padding: 15px 10px;
       text-align: center;
       text-decoration: none;
       color: var(--text);
@@ -745,7 +833,7 @@
       gap: 10px;
       padding: 11px 13px;
       border-radius: 13px;
-      background: rgba(7, 9, 12, 0.72);
+      background: rgba(7, 9, 12, 0.75);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -782,41 +870,17 @@
     details.faq-item[open] .faq-chev { transform: rotate(180deg); color: var(--accent); }
     .faq-ans { padding: 0 16px 15px; font-size: 0.83rem; color: var(--muted); }
 
-    /* Final CTA Box */
-    .final-cta {
-      background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.12), var(--surface) 60%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 30px 18px;
-      text-align: center;
-    }
-    .final-cta h2 { font-size: clamp(1.35rem, 5vw, 1.9rem); font-weight: 900; margin-bottom: 8px; }
-    .final-cta p { color: var(--muted); font-size: 0.86rem; margin-bottom: 20px; }
-    .final-btns { display: flex; flex-direction: column; gap: 10px; max-width: 260px; margin: 0 auto; }
-
     /* Footer */
     footer {
       position: relative;
       z-index: 2;
       border-top: 1px solid var(--border);
-      padding: 34px 0 40px;
-      margin-top: 14px;
+      padding: 32px 0 38px;
+      margin-top: 12px;
       background: rgba(7, 9, 12, 0.88);
     }
-    .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .foot-desc { font-size: 0.83rem; color: var(--muted); margin: 10px 0 14px; max-width: 360px; }
-    .social-row { display: flex; gap: 10px; }
-    .social-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #38BDF8;
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-    }
+    .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .foot-desc { font-size: 0.82rem; color: var(--muted); margin: 10px 0 14px; max-width: 360px; }
     .foot-title {
       font-size: 0.9rem;
       font-weight: 900;
@@ -827,7 +891,7 @@
     .foot-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .foot-links a { color: var(--muted); text-decoration: none; font-size: 0.83rem; font-weight: 700; }
     .foot-links a:hover { color: var(--accent); }
-    .foot-copy { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 0.75rem; color: var(--dim); }
+    .foot-copy { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 0.75rem; color: var(--dim); }
 
     /* Scroll to Top */
     .to-top {
@@ -859,19 +923,14 @@
 
     @media (min-width: 820px) {
       .nav-desktop { display: flex; }
-      .hero { padding: 48px 0 42px; }
+      .hero { padding: 44px 0 36px; }
       .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 36px; }
       .hero-copy { order: 1; }
-      .hero-visual { order: 2; max-width: 400px; height: 350px; }
-      .stats-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-visual { order: 2; max-width: 390px; height: 344px; }
       .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .srv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .rev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .dl-platforms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .final-btns { flex-direction: row; max-width: 420px; }
-      .final-btns .btn { flex: 1; }
       .foot-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
     }
   </style>
@@ -891,14 +950,13 @@
         </span>
         <div>
           <span class="nav-brand-txt">بلوچ پینگ</span>
-          <span class="nav-brand-sub">کاهش پینگ گیمینگ</span>
+          <span class="nav-brand-sub">DNS و وایرگارد گیمینگ</span>
         </div>
       </a>
 
       <nav class="nav-desktop">
         <a href="#plans">خرید اشتراک</a>
         <a href="#servers">لیست سرورها</a>
-        <a href="#games">بازی‌ها</a>
         <a href="#download">دانلود اپلیکیشن</a>
         <a href="#faq">سوالات متداول</a>
       </nav>
@@ -939,7 +997,6 @@
       <a href="#" class="drawer-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
       <a href="#plans" class="drawer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>خرید اشتراک</span></a>
       <a href="#servers" class="drawer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg><span>لیست سرورها</span></a>
-      <a href="#games" class="drawer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg><span>بازی‌ها</span></a>
       <a href="#download" class="drawer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>دانلود اپلیکیشن</span></a>
       <a href="#faq" class="drawer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>سوالات متداول</span></a>
     </div>
@@ -958,46 +1015,54 @@
 
   <main>
     <div class="container">
-      <!-- Hero -->
+      <!-- HERO -->
       <section class="hero">
         <div class="hero-grid">
-          <!-- Zero-Overlap Orbital Live Ping Widget -->
+          <!-- Orbital Live Ping Widget: WireGuard + Gray DNS + All Games + All Platforms -->
           <div class="hero-visual">
             <svg class="orbit-lines" viewBox="0 0 360 332" fill="none" aria-hidden="true">
-              <line x1="180" y1="166" x2="295" y2="34" stroke="rgba(16,217,129,0.3)" stroke-width="1.5"/>
-              <line x1="180" y1="166" x2="65" y2="34" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>
-              <line x1="180" y1="166" x2="295" y2="298" stroke="rgba(139,92,246,0.3)" stroke-width="1.5"/>
-              <line x1="180" y1="166" x2="65" y2="298" stroke="rgba(245,158,11,0.3)" stroke-width="1.5"/>
+              <line x1="180" y1="166" x2="295" y2="34" stroke="rgba(225,29,72,0.38)" stroke-width="1.5"/>
+              <line x1="180" y1="166" x2="65" y2="34" stroke="rgba(156,163,175,0.35)" stroke-width="1.5"/>
+              <line x1="180" y1="166" x2="295" y2="298" stroke="rgba(16,217,129,0.32)" stroke-width="1.5"/>
+              <line x1="180" y1="166" x2="65" y2="298" stroke="rgba(56,189,248,0.32)" stroke-width="1.5"/>
             </svg>
 
+            <!-- Top Right: WireGuard Logo -->
             <div class="sat-node sat-tr">
-              <div class="sat-circle">
-                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/3c8895a8ff87fb18d50ff17842511514d4200437/capsule_616x353.jpg" alt="PUBG" loading="lazy" />
-              </div>
-              <span class="sat-lbl">پابجی • پینگ کمتر</span>
-            </div>
-
-            <div class="sat-node sat-tl">
-              <div class="sat-circle">
-                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/92ccb7361b211707481c2aed296790cbe323e578/capsule_616x353.jpg" alt="COD" loading="lazy" />
-              </div>
-              <span class="sat-lbl">کالاف • بدون دیلی</span>
-            </div>
-
-            <div class="sat-node sat-br">
-              <div class="sat-circle" style="color:#A78BFA;">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div class="sat-circle sat-wg">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-label="WireGuard">
+                  <path d="M32 10c-9.5 0-17 7-17 16 0 4.8 2.2 9.1 5.7 12-1.8 3.2-2.7 6.8-2.2 10.6.2 1.5 1.5 2.4 2.9 2.1 4.2-.8 7.5-2.6 10.6-5.3 3.1 2.7 6.4 4.5 10.6 5.3 1.4.3 2.7-.6 2.9-2.1.5-3.8-.4-7.4-2.2-10.6 3.5-2.9 5.7-7.2 5.7-12 0-9-7.5-16-17-16zm0 6c6.1 0 11 4.5 11 10 0 3.7-2.2 7-5.6 8.7l-1.9 1 1.1 1.9c1.2 2.1 1.9 4.4 2 6.8-2.4-.7-4.5-2-6.6-3.9-2.1 1.9-4.2 3.2-6.6 3.9.1-2.4.8-4.7 2-6.8l1.1-1.9-1.9-1C23.2 33 21 29.7 21 26c0-5.5 4.9-10 11-10z" fill="#FFFFFF"/>
+                  <path d="M32 20c-3.3 0-6 2.5-6 5.5 0 2.1 1.3 4 3.2 4.9L32 34l2.8-3.6c1.9-.9 3.2-2.8 3.2-4.9 0-3-2.7-5.5-6-5.5zm0 3.2c1.4 0 2.5 1 2.5 2.3S33.4 27.8 32 27.8s-2.5-1-2.5-2.3 1.1-2.3 2.5-2.3z" fill="#FECDD3"/>
+                </svg>
               </div>
               <span class="sat-lbl">وایرگارد • ترکیه و ایران</span>
             </div>
 
-            <div class="sat-node sat-bl">
-              <div class="sat-circle" style="color:#F59E0B;">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <!-- Top Left: Black Background + Gray DNS Changer -->
+            <div class="sat-node sat-tl">
+              <div class="sat-circle sat-dns">
+                <span class="dns-badge-txt">DNS</span>
               </div>
               <span class="sat-lbl">VIP DNS • نامحدود</span>
             </div>
 
+            <!-- Bottom Right: All Games -->
+            <div class="sat-node sat-br">
+              <div class="sat-circle" style="color:var(--accent);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="17.5" cy="11" r="1"/></svg>
+              </div>
+              <span class="sat-lbl">پشتیبانی از همه بازی‌ها</span>
+            </div>
+
+            <!-- Bottom Left: All Devices -->
+            <div class="sat-node sat-bl">
+              <div class="sat-circle" style="color:#38BDF8;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <span class="sat-lbl">اندروید، آیفون و PC</span>
+            </div>
+
+            <!-- Center Live Ping Card -->
             <div class="ping-card">
               <div class="ping-status"><span class="dot-pulse"></span><span>اتصال فعال</span></div>
               <div id="live-ping-num" class="ping-num mono">34</div>
@@ -1010,17 +1075,17 @@
 
           <!-- Hero Copy -->
           <div class="hero-copy">
-            <div class="pill-tag"><span class="dot-pulse"></span><span>تحویل آنی • اتصال هوشمند کمترین پینگ</span></div>
-            <div class="hero-eyebrow">سرویس کاهش پینگ و سرورهای اختصاصی بازی</div>
-            <h1>پینگ کمتر<span>بازی بهتر</span></h1>
+            <div class="pill-tag"><span class="dot-pulse"></span><span>تحویل فوری • اتصال هوشمند کمترین پینگ</span></div>
+            <div class="hero-eyebrow">سرویس کاهش پینگ برای تمام بازی‌های آنلاین</div>
+            <h1>پینگ کمتر<span>اتصال پایدار</span></h1>
             <p class="hero-desc">
-              بلوچ پینگ ترافیک بازیت رو از بهینه‌ترین مسیر ممکن عبور می‌ده. لگ کمتر، پکت‌لاس صفر و پینگ ثابت با <strong>اشتراک نامحدود VIP DNS</strong> و <strong>وایرگارد گیمینگ ترکیه و ایران</strong>.
+              ارائه <strong>اشتراک نامحدود VIP DNS</strong> و سرورهای اختصاصی <strong>وایرگارد گیمینگ ترکیه و ایران</strong> با کمترین تاخیر و سازگار با تمامی اپراتورها و بازی‌های آنلاین.
             </p>
 
             <div class="hero-btns">
               <a href="#plans" class="btn btn-accent">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>مشاهده پلن‌ها</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span>خرید اشتراک</span>
               </a>
               <a id="hero-dl" href="#download" class="btn btn-dark">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1029,196 +1094,178 @@
             </div>
 
             <div class="hero-meta">
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10D981" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>+۵ هزار گیمر فعال</span>
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>۱۰+ سرور اختصاصی</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10D981" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>همه بازی‌های آنلاین</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>سرورهای اختصاصی</span>
               <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>آپتایم 99.9%</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Stats Box -->
-      <section style="padding-top: 8px;">
+      <!-- SALES & PLANS SECTION (Overhauled) -->
+      <section id="plans">
+        <div class="sec-head">
+          <span class="pill-tag">تعرفه و خرید اشتراک</span>
+          <h2>انتخاب سرویس و ثبت سفارش</h2>
+          <p>سرویس مورد نظرت رو انتخاب کن و مستقیم از پشتیبانی تلگرام تحویل بگیر</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Card 1: VIP DNS -->
+          <div class="shop-card dns-card">
+            <div class="shop-head">
+              <div class="shop-head-top">
+                <div class="shop-title-group">
+                  <div class="shop-icon dns">
+                    <span class="dns-badge-txt">DNS</span>
+                  </div>
+                  <div>
+                    <div class="shop-name">اشتراک VIP DNS</div>
+                    <div class="shop-sub">تغییر DNS اختصاصی داخل اپ بلوچ پینگ</div>
+                  </div>
+                </div>
+                <span class="shop-tag dns">حجم نامحدود</span>
+              </div>
+
+              <div class="price-banner">
+                <div class="price-main">
+                  <span class="price-val mono">100,000</span>
+                  <span class="price-cur">تومان</span>
+                </div>
+                <span class="price-note">۱ ماهه • تک‌کاربره</span>
+              </div>
+            </div>
+
+            <div class="shop-body">
+              <div class="spec-matrix">
+                <div class="spec-cell">
+                  <span class="spec-k">حجم مصرفی</span>
+                  <span class="spec-v">نامحدود</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">ظرفیت</span>
+                  <span class="spec-v">تک‌کاربره</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">مدت اعتبار</span>
+                  <span class="spec-v">۳۰ روزه</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">سرورهای VIP</span>
+                  <span class="spec-v">۵ کشور (۷ سرور)</span>
+                </div>
+              </div>
+
+              <ul class="check-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>دسترسی به سرورهای ترکیه، امارات، آلمان، قطر و بحرین</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>اتصال هوشمند به کمترین پینگ با اسکن ۲۰ آی‌پی اختصاصی</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>سازگار با همراه اول، ایرانسل، رایتل و اینترنت خانگی</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>ریست دستگاه رایگان در صورت تعویض گوشی</span></li>
+              </ul>
+
+              <a class="buy-btn dns" href="https://t.me/BalochpingSuport?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%82%D8%B5%D8%AF%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9%20%D9%85%D8%A7%D9%87%D8%A7%D9%86%D9%87%20%D9%86%D8%A7%D9%85%D8%AD%D8%AF%D9%88%D8%AF%20%D8%AA%DA%A9%E2%80%8C%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1%D9%87%20VIP%20DNS%20(100%2C000%20%D8%AA%D9%88%D9%85%D8%A7%D9%86)%20%D8%B1%D8%A7%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                <span>خرید اشتراک VIP DNS</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: WireGuard Gaming -->
+          <div class="shop-card wg-card">
+            <div class="shop-head">
+              <div class="shop-head-top">
+                <div class="shop-title-group">
+                  <div class="shop-icon wg">
+                    <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                      <path d="M32 10c-9.5 0-17 7-17 16 0 4.8 2.2 9.1 5.7 12-1.8 3.2-2.7 6.8-2.2 10.6.2 1.5 1.5 2.4 2.9 2.1 4.2-.8 7.5-2.6 10.6-5.3 3.1 2.7 6.4 4.5 10.6 5.3 1.4.3 2.7-.6 2.9-2.1.5-3.8-.4-7.4-2.2-10.6 3.5-2.9 5.7-7.2 5.7-12 0-9-7.5-16-17-16zm0 6c6.1 0 11 4.5 11 10 0 3.7-2.2 7-5.6 8.7l-1.9 1 1.1 1.9c1.2 2.1 1.9 4.4 2 6.8-2.4-.7-4.5-2-6.6-3.9-2.1 1.9-4.2 3.2-6.6 3.9.1-2.4.8-4.7 2-6.8l1.1-1.9-1.9-1C23.2 33 21 29.7 21 26c0-5.5 4.9-10 11-10z" fill="#FFFFFF"/>
+                      <path d="M32 20c-3.3 0-6 2.5-6 5.5 0 2.1 1.3 4 3.2 4.9L32 34l2.8-3.6c1.9-.9 3.2-2.8 3.2-4.9 0-3-2.7-5.5-6-5.5zm0 3.2c1.4 0 2.5 1 2.5 2.3S33.4 27.8 32 27.8s-2.5-1-2.5-2.3 1.1-2.3 2.5-2.3z" fill="#FECDD3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="shop-name">وایرگارد گیمینگ</div>
+                    <div class="shop-sub">سرورهای اختصاصی ترکیه و ایران</div>
+                  </div>
+                </div>
+                <span class="shop-tag wg">گیگی ۱۰ تومن</span>
+              </div>
+
+              <div class="price-banner">
+                <div class="price-main">
+                  <span id="wg-price" class="price-val mono">200,000</span>
+                  <span class="price-cur">تومان</span>
+                </div>
+                <span id="wg-summary" class="price-note">۲۰ گیگ • سرور ترکیه</span>
+              </div>
+            </div>
+
+            <div class="shop-body">
+              <!-- Interactive Configurator -->
+              <div class="wg-config">
+                <div>
+                  <div class="cfg-row-head">
+                    <span>۱. انتخاب لوکیشن سرور:</span>
+                    <b id="wg-loc-txt">ترکیه</b>
+                  </div>
+                  <div class="srv-toggle-row" id="wg-loc-row">
+                    <button type="button" class="srv-opt active" data-loc="ترکیه">سرور ترکیه</button>
+                    <button type="button" class="srv-opt" data-loc="ایران">سرور ایران</button>
+                    <button type="button" class="srv-opt" data-loc="ترکیه و ایران">هر دو سرور</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cfg-row-head">
+                    <span>۲. انتخاب حجم دلخواه (گیگی ۱۰ هزار تومن):</span>
+                    <b id="wg-gb-txt">۲۰ گیگابایت</b>
+                  </div>
+                  <div class="gb-grid" id="wg-gb-row">
+                    <button type="button" class="gb-opt" data-gb="10">۱۰ گیگ</button>
+                    <button type="button" class="gb-opt active" data-gb="20">۲۰ گیگ</button>
+                    <button type="button" class="gb-opt" data-gb="30">۳۰ گیگ</button>
+                    <button type="button" class="gb-opt" data-gb="50">۵۰ گیگ</button>
+                    <button type="button" class="gb-opt" data-gb="100">۱۰۰ گیگ</button>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="check-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>پروتکل WireGuard با پینگ پایین و بدون پکت‌لاس</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>قابل استفاده روی اندروید، آیفون، ویندوز و مک</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>تحویل فوری فایل کانفیگ و QR Code در تلگرام</span></li>
+              </ul>
+
+              <a id="wg-buy-btn" class="buy-btn wg" href="#" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                <span id="wg-btn-txt">سفارش ۲۰ گیگ وایرگارد (200,000 تومان)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-info-bar">
+          <span>برای خرید حجم‌های دیگر یا دریافت مشاوره مستقیم پیام دهید:</span>
+          <a href="https://t.me/BalochpingSuport" target="_blank" rel="noopener">@BalochpingSuport ←</a>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section style="padding-top: 4px;">
         <div class="stats-card">
           <div class="stat-item">
-            <div class="stat-ico ico-cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="stat-val mono">+5K</div>
-            <div class="stat-lbl">کاربر فعال</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-ico ico-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div>
             <div class="stat-val mono">+10</div>
             <div class="stat-lbl">سرور اختصاصی</div>
           </div>
           <div class="stat-item">
-            <div class="stat-ico ico-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg></div>
             <div class="stat-val mono">99.9%</div>
             <div class="stat-lbl">آپتایم پایدار</div>
           </div>
           <div class="stat-item">
-            <div class="stat-ico ico-purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
-            <div class="stat-val mono">34ms</div>
-            <div class="stat-lbl">میانگین پینگ</div>
+            <div class="stat-val">تحویل فوری</div>
+            <div class="stat-lbl">پشتیبانی مستقیم</div>
           </div>
-        </div>
-      </section>
-
-      <!-- Pricing / Plans -->
-      <section id="plans">
-        <div class="sec-head">
-          <span class="pill-tag">اشتراک</span>
-          <h2>خرید اشتراک بلوچ پینگ</h2>
-          <p>همه پلن‌ها شامل کاهش پینگ، رجیستر بهتر، تحویل آنی و پشتیبانی مستقیم تلگرام</p>
-        </div>
-
-        <div class="plans-grid">
-          <!-- Plan 1: VIP DNS -->
-          <div class="plan-card vip">
-            <div class="plan-head">
-              <div class="plan-title-row">
-                <div class="plan-title-wrap">
-                  <div class="plan-ico" style="color:#10D981;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  </div>
-                  <div>
-                    <div class="plan-name">اشتراک VIP DNS</div>
-                    <span class="plan-en">Unlimited Gaming DNS</span>
-                  </div>
-                </div>
-                <span class="plan-chip green">پرفروش‌ترین</span>
-              </div>
-              <div class="plan-price-row">
-                <span class="plan-price-num mono">100</span>
-                <span class="plan-price-unit">هزار تومان / ماه</span>
-              </div>
-            </div>
-
-            <div class="plan-body">
-              <ul class="plan-feats">
-                <li><span class="pf-ico" style="color:#10D981;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>ترافیک کاملاً نامحدود</span></li>
-                <li><span class="pf-ico" style="color:#22D3EE;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>تک‌کاربره اختصاصی (۱ ماهه)</span></li>
-                <li><span class="pf-ico" style="color:#A78BFA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></span><span>۷ سرور VIP (ترکیه، امارات، آلمان، قطر، بحرین)</span></li>
-                <li><span class="pf-ico" style="color:#F59E0B;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>اتصال هوشمند کمترین پینگ (اسکن ۲۰ آی‌پی)</span></li>
-                <li><span class="pf-ico" style="color:#60A5FA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>سازگار با همراه اول، ایرانسل، رایتل و وای‌فای</span></li>
-                <li><span class="pf-ico" style="color:#34D399;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><span>ریست دستگاه رایگان در صورت تعویض گوشی</span></li>
-              </ul>
-
-              <a class="plan-cta mint" href="https://t.me/BalochpingSuport?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%82%D8%B5%D8%AF%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9%20%D9%85%D8%A7%D9%87%D8%A7%D9%86%D9%87%20%D9%86%D8%A7%D9%85%D8%AD%D8%AF%D9%88%D8%AF%20VIP%20DNS%20(100%20%D9%87%D8%B2%D8%A7%D8%B1%20%D8%AA%D9%88%D9%85%D8%A7%D9%86)%20%D8%B1%D8%A7%20%D8%AF%D8%A7%D8%B1%D9%85." target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                <span>خرید و فعال‌سازی</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Plan 2: WireGuard Gaming -->
-          <div class="plan-card wg">
-            <div class="plan-head">
-              <div class="plan-title-row">
-                <div class="plan-title-wrap">
-                  <div class="plan-ico" style="color:#38BDF8;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  </div>
-                  <div>
-                    <div class="plan-name">وایرگارد گیمینگ</div>
-                    <span class="plan-en">WireGuard • Turkey &amp; Iran</span>
-                  </div>
-                </div>
-                <span class="plan-chip blue">گیگی ۱۰ تومن</span>
-              </div>
-              <div class="plan-price-row">
-                <span id="wg-num" class="plan-price-num mono">200</span>
-                <span id="wg-unit" class="plan-price-unit">هزار تومان / ۲۰ گیگ</span>
-              </div>
-            </div>
-
-            <div class="plan-body">
-              <div class="gb-box">
-                <div class="gb-head">
-                  <span>انتخاب حجم دلخواه:</span>
-                  <b id="wg-lbl">۲۰ گیگابایت</b>
-                </div>
-                <div class="gb-row" id="gb-row">
-                  <button type="button" class="gb-pill" data-gb="10">۱۰ گیگ</button>
-                  <button type="button" class="gb-pill active" data-gb="20">۲۰ گیگ</button>
-                  <button type="button" class="gb-pill" data-gb="30">۳۰ گیگ</button>
-                  <button type="button" class="gb-pill" data-gb="50">۵۰ گیگ</button>
-                  <button type="button" class="gb-pill" data-gb="100">۱۰۰ گیگ</button>
-                </div>
-              </div>
-
-              <ul class="plan-feats">
-                <li><span class="pf-ico" style="color:#38BDF8;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></span><span>سرورهای اختصاصی گیمینگ ترکیه و ایران</span></li>
-                <li><span class="pf-ico" style="color:#10D981;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>تعرفه شفاف: هر گیگابایت فقط ۱۰ هزار تومان</span></li>
-                <li><span class="pf-ico" style="color:#F59E0B;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><span>قابل استفاده در اندروید، آیفون، ویندوز و مک</span></li>
-                <li><span class="pf-ico" style="color:#A78BFA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>پروتکل فوق‌سریع WireGuard با پکت‌لاس صفر</span></li>
-                <li><span class="pf-ico" style="color:#34D399;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>تحویل فوری کانفیگ و QR Code در تلگرام</span></li>
-              </ul>
-
-              <a id="wg-buy" class="plan-cta ice" href="#" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                <span>خرید و فعال‌سازی</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Why Baloch Ping -->
-      <section>
-        <div class="sec-head">
-          <span class="pill-tag">چرا بلوچ پینگ؟</span>
-          <h2>با بقیه فرق داریم</h2>
-          <p>سرویس کاهش پینگ طراحی‌شده اختصاصی برای گیمرهای ایرانی</p>
-        </div>
-
-        <div class="feat-grid">
-          <div class="feat-card">
-            <div class="feat-ico ico-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <h3>پینگ فوق پایین و ثابت</h3>
-            <p>اسکن هوشمند ۲۰ آی‌پی اختصاصی برای هر کشور تا همیشه روی سریع‌ترین مسیر اینترنت اون لحظه‌ات وصل بشی.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-ico ico-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></div>
-            <h3>مخصوص گیمینگ رقابتی</h3>
-            <p>بهینه‌شده برای پابجی موبایل، کالاف دیوتی، فری‌فایر و ای‌فوتبال با رجیستر دقیق و بدون عقب رفتن وسط فایت.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-ico ico-cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3>سرورهای اختصاصی وایرگارد</h3>
-            <p>مسیر مستقیم ترکیه و ایران با پروتکل وایرگارد بدون افت سرعت و تعرفه شفاف گیگی ۱۰ هزار تومان.</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-ico ico-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-            <h3>نمودار زنده پینگ + هوش مصنوعی</h3>
-            <p>اپلیکیشن اختصاصی اندروید با نمودار زنده پینگ، نمایش جیتر لحظه‌ای و دستیار هوش مصنوعی فارسی داخل برنامه.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 Steps -->
-      <section>
-        <div class="sec-head">
-          <span class="pill-tag">شروع آسون</span>
-          <h2>در ۳ قدم متصل شو</h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-wm">۱</div>
-            <div class="feat-ico ico-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
-            <h3>انتخاب پلن</h3>
-            <p>اشتراک نامحدود VIP DNS یا حجم دلخواه وایرگارد گیمینگ رو انتخاب کن.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-wm">۲</div>
-            <div class="feat-ico ico-cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
-            <h3>تحویل آنی</h3>
-            <p>از پشتیبانی تلگرام کد اشتراک یا فایل وایرگاردت رو فوری تحویل بگیر.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-wm">۳</div>
-            <div class="feat-ico ico-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <h3>اتصال و بازی</h3>
-            <p>کد رو داخل اپ بلوچ پینگ وارد کن و با کمترین پینگ وارد بازی شو.</p>
+          <div class="stat-item">
+            <div class="stat-val">همه اپراتورها</div>
+            <div class="stat-lbl">همراه، ایرانسل، وای‌فای</div>
           </div>
         </div>
       </section>
@@ -1231,60 +1278,26 @@
           <p>سرورهای اختصاصی VIP DNS و وایرگارد گیمینگ با کمترین فاصله تا ایران</p>
         </div>
         <div class="srv-grid">
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/tr.png" alt="TR"><div class="srv-info"><div class="srv-name">ترکیه گیمینگ</div><div class="srv-type">VIP DNS + WireGuard</div></div></div><span class="srv-ms mono">38ms</span></div>
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/ir.png" alt="IR"><div class="srv-info"><div class="srv-name">ایران تانل</div><div class="srv-type">WireGuard Gaming</div></div></div><span class="srv-ms mono">22ms</span></div>
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/ae.png" alt="AE"><div class="srv-info"><div class="srv-name">امارات (دبی)</div><div class="srv-type">VIP &amp; Free DNS</div></div></div><span class="srv-ms mono">34ms</span></div>
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/de.png" alt="DE"><div class="srv-info"><div class="srv-name">آلمان (فرانکفورت)</div><div class="srv-type">VIP &amp; Free DNS</div></div></div><span class="srv-ms mono">52ms</span></div>
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/bh.png" alt="BH"><div class="srv-info"><div class="srv-name">بحرین (Esports)</div><div class="srv-type">VIP DNS</div></div></div><span class="srv-ms mono">32ms</span></div>
-          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/qa.png" alt="QA"><div class="srv-info"><div class="srv-name">قطر (Gulf)</div><div class="srv-type">VIP DNS</div></div></div><span class="srv-ms mono">36ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/tr.png" alt="TR"><div><div class="srv-name">ترکیه گیمینگ</div><div class="srv-type">VIP DNS + WireGuard</div></div></div><span class="srv-ms mono">38ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/ir.png" alt="IR"><div><div class="srv-name">ایران تانل</div><div class="srv-type">WireGuard Gaming</div></div></div><span class="srv-ms mono">22ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/ae.png" alt="AE"><div><div class="srv-name">امارات (دبی)</div><div class="srv-type">VIP &amp; Free DNS</div></div></div><span class="srv-ms mono">34ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/de.png" alt="DE"><div><div class="srv-name">آلمان (فرانکفورت)</div><div class="srv-type">VIP &amp; Free DNS</div></div></div><span class="srv-ms mono">52ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/bh.png" alt="BH"><div><div class="srv-name">بحرین</div><div class="srv-type">VIP DNS</div></div></div><span class="srv-ms mono">32ms</span></div>
+          <div class="srv-card"><div class="srv-l"><img class="srv-flag" src="https://flagcdn.com/w80/qa.png" alt="QA"><div><div class="srv-name">قطر</div><div class="srv-type">VIP DNS</div></div></div><span class="srv-ms mono">36ms</span></div>
         </div>
       </section>
 
-      <!-- Games -->
-      <section id="games">
-        <div class="sec-head">
-          <span class="pill-tag">بازی‌ها و اپلیکیشن‌ها</span>
-          <h2>پینگ کمتر برای بازی‌های رقابتی</h2>
-          <p>سازگار با محبوب‌ترین بازی‌های آنلاین موبایل و کامپیوتر</p>
-        </div>
-        <div class="games-wrap">
-          <div id="games-track" class="games-track"></div>
-        </div>
-      </section>
-
-      <!-- Reviews -->
-      <section>
-        <div class="sec-head">
-          <span class="pill-tag">نظرات</span>
-          <h2>کاربران ما چی میگن؟</h2>
-        </div>
-        <div class="rev-grid">
-          <div class="rev-card">
-            <div class="rev-quote-bg">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="rev-text">«عالی و کاملاً به‌صرفه. پینگ پابجیم روی همراه اول از ۱۱۰ اومد روی ۴۰ ثابت و رجیستر تیرام زمین تا آسمون فرق کرده.»</p>
-            <div class="rev-foot">
-              <div class="rev-av">A</div>
-              <div><div class="rev-user">amir_pubg</div><div class="rev-isp">همراه اول</div></div>
-            </div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-quote-bg">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="rev-text">«وایرگارد ترکیه رو گرفتم واسه کالاف موبایل، یه بارم وسط رنک قطع نشد و پکت‌لاس کاملاً صفره. دمتون گرم.»</p>
-            <div class="rev-foot">
-              <div class="rev-av">M</div>
-              <div><div class="rev-user">mahmood_slayer</div><div class="rev-isp">ایرانسل 4G / 5G</div></div>
-            </div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-quote-bg">“</div>
-            <div class="stars">★★★★★</div>
-            <p class="rev-text">«اشتراک VIP DNS نامحدودش واقعاً می‌ارزه؛ پشتیبانی هم خیلی سریع جواب می‌ده و نسخه جدید اپش هم خیلی روون شده.»</p>
-            <div class="rev-foot">
-              <div class="rev-av">S</div>
-              <div><div class="rev-user">s3by_gg</div><div class="rev-isp">شاتل / وای‌فای</div></div>
-            </div>
+      <!-- All Games Support -->
+      <section style="padding-top: 8px;">
+        <div class="games-box">
+          <span class="pill-tag">پشتیبانی سراسری</span>
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">سازگار با تمامی بازی‌های آنلاین</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">محدود به یک یا دو بازی نیست؛ روی تمامی بازی‌های موبایل، کامپیوتر و کنسول کار می‌کند.</p>
+          <div class="games-pills">
+            <span class="g-pill all">همه بازی‌های آنلاین</span>
+            <span class="g-pill">بازی‌های موبایل (اندروید و iOS)</span>
+            <span class="g-pill">بازی‌های کامپیوتر (PC)</span>
+            <span class="g-pill">کنسول (PS5 / Xbox)</span>
           </div>
         </div>
       </section>
@@ -1293,8 +1306,8 @@
       <section id="download">
         <div class="dl-card">
           <span class="pill-tag">دانلود</span>
-          <h2>اپلیکیشن رو دانلود کن</h2>
-          <p>اپ اختصاصی بلوچ پینگ رو روی گوشیت نصب کن و با یه کلیک به کمترین پینگ وصل شو.</p>
+          <h2>دانلود اپلیکیشن بلوچ پینگ</h2>
+          <p>آخرین نسخه رسمی اپلیکیشن اندروید بلوچ پینگ را مستقیم و بدون نیاز به فیلترشکن دانلود کنید.</p>
 
           <a id="main-dl-btn" href="#apk-list" class="btn btn-accent">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1306,7 +1319,7 @@
             <a id="plat-android" href="#apk-list" class="plat-box">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="#10D981"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C2.92 11.03 1 13.84 1 17h22c0-3.16-1.92-5.97-5.4-7.52zM7 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
               <div class="plat-name">Android</div>
-              <div class="plat-sub">اپ اختصاصی</div>
+              <div class="plat-sub">اپ بلوچ پینگ</div>
             </a>
             <a href="#plans" class="plat-box">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="#E2E8F0"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
@@ -1321,7 +1334,7 @@
             <a href="https://t.me/BalochpingSuport" target="_blank" rel="noopener" class="plat-box">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
               <div class="plat-name">پشتیبانی</div>
-              <div class="plat-sub">راهنمای نصب</div>
+              <div class="plat-sub">راهنمای اتصال</div>
             </a>
           </div>
 
@@ -1336,37 +1349,21 @@
       <section id="faq">
         <div class="sec-head">
           <span class="pill-tag">سوالات متداول</span>
-          <h2>پاسخ به سوالات شما</h2>
+          <h2>پاسخ به سوالات رایج</h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
-            <summary><span>تفاوت اشتراک VIP DNS با وایرگارد گیمینگ چیه؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <div class="faq-ans">اشتراک VIP DNS ماهانه ۱۰۰ هزار تومان و با حجم کاملاً نامحدوده و برای کاهش پینگ و بهبود رجیستر مستقیم داخل اپ بلوچ پینگ عالیه. وایرگارد گیمینگ (گیگی ۱۰ هزار تومان) روی سرورهای اختصاصی ترکیه و ایران کار می‌کنه و علاوه بر پینگ بسیار پایین، برای عبور کامل از محدودیت‌ها روی همه دستگاه‌ها (اندروید، آیفون و PC) قابل استفاده‌ست.</div>
+            <summary><span>تفاوت اشتراک VIP DNS با وایرگارد گیمینگ چیست؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <div class="faq-ans">اشتراک VIP DNS ماهانه ۱۰۰ هزار تومان با حجم نامحدود است و داخل اپلیکیشن بلوچ پینگ روی اندروید کار می‌کند. وایرگارد گیمینگ با تعرفه گیگی ۱۰ هزار تومان روی سرورهای اختصاصی ترکیه و ایران ارائه می‌شود و روی اندروید، آیفون، ویندوز و مک قابل استفاده است.</div>
           </details>
           <details class="faq-item">
-            <summary><span>روی چه دستگاه‌هایی کار می‌کنه؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <div class="faq-ans">اپلیکیشن اختصاصی بلوچ پینگ برای اندروید ۸ به بالا ارائه می‌شه و سرورهای وایرگارد گیمینگ روی اندروید، آیفون (iOS)، ویندوز و مک قابل استفاده هستن.</div>
+            <summary><span>کدام فایل نصبی اندروید را دانلود کنم؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <div class="faq-ans">برای اکثر گوشی‌های جدید نسخه arm64-v8a یا Universal بهترین انتخاب است. دکمه اصلی دانلود به‌صورت خودکار نسخه سازگار را دانلود می‌کند.</div>
           </details>
           <details class="faq-item">
-            <summary><span>کدام فایل نصبی اندروید رو دانلود کنم؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <div class="faq-ans">برای بیش از ۹۰ درصد گوشی‌های امروزی نسخه arm64-v8a یا Universal بهترین انتخابه. دکمه اصلی دانلود مستقیم، خودکار بهترین نسخه رو براتون دانلود می‌کنه.</div>
+            <summary><span>نحوه خرید و تحویل اشتراک چگونه است؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <div class="faq-ans">پس از انتخاب پلن یا حجم دلخواه در بخش تعرفه‌ها، با زدن دکمه خرید به تلگرام پشتیبانی (@BalochpingSuport) متصل می‌شوید و کد اشتراک یا فایل کانفیگ شما فوری ارسال می‌شود.</div>
           </details>
-          <details class="faq-item">
-            <summary><span>تمدید اشتراک و پشتیبانی چطور انجام می‌شه؟</span><svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <div class="faq-ans">تمامی خریدها، تمدید اشتراک و ریست دستگاه در صورت تعویض گوشی به‌صورت مستقیم و سریع از طریق پشتیبانی تلگرام (@BalochpingSuport) انجام می‌شه.</div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Final CTA -->
-      <section>
-        <div class="final-cta">
-          <h2>آماده‌ای پینگت رو ببری پایین؟</h2>
-          <p>همین الان پلن مورد نظرت رو فعال کن و تفاوت رو تو اولین مچ حس کن.</p>
-          <div class="final-btns">
-            <a href="#plans" class="btn btn-accent">مشاهده پلن‌ها و خرید</a>
-            <a href="https://t.me/BalochpingSuport" target="_blank" rel="noopener" class="btn btn-dark">پشتیبانی تلگرام</a>
-          </div>
         </div>
       </section>
     </div>
@@ -1385,15 +1382,10 @@
             </span>
             <div>
               <span class="nav-brand-txt">بلوچ پینگ</span>
-              <span class="nav-brand-sub">کاهش پینگ و سرورهای گیمینگ</span>
+              <span class="nav-brand-sub">سرویس DNS و وایرگارد گیمینگ</span>
             </div>
           </a>
-          <p class="foot-desc">بلوچ پینگ ارائه‌دهنده اشتراک‌های نامحدود VIP DNS و سرورهای اختصاصی وایرگارد گیمینگ ترکیه و ایران با پینگ ثابت برای گیمرهای ایرانی.</p>
-          <div class="social-row">
-            <a class="social-btn" href="https://t.me/BalochpingSuport" target="_blank" rel="noopener" aria-label="Telegram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-            </a>
-          </div>
+          <p class="foot-desc">ارائه‌دهنده اشتراک‌های نامحدود VIP DNS و سرورهای اختصاصی وایرگارد ترکیه و ایران برای تمام بازی‌های آنلاین.</p>
         </div>
 
         <div>
@@ -1402,7 +1394,6 @@
             <li><a href="#">‹ خانه</a></li>
             <li><a href="#plans">‹ خرید اشتراک</a></li>
             <li><a href="#servers">‹ لیست سرورها</a></li>
-            <li><a href="#games">‹ بازی‌ها</a></li>
             <li><a href="#download">‹ دانلود اپلیکیشن</a></li>
           </ul>
         </div>
@@ -1451,7 +1442,7 @@
       localStorage.setItem("bp_accent", ACCENTS[accIdx]);
     });
 
-    // 3. Header Scroll Progress & Back-to-Top
+    // 3. Scroll Progress & Back-to-Top
     const navProg = document.getElementById("nav-progress");
     const toTop = document.getElementById("to-top");
     const onScroll = () => {
@@ -1463,7 +1454,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    // 4. Live Subtle Ping Animation
+    // 4. Live Ping Animation
     const pingNumEl = document.getElementById("live-ping-num");
     const pingBarEl = document.getElementById("live-ping-bar");
     const PINGS = [34, 32, 35, 31, 36, 33];
@@ -1475,43 +1466,47 @@
       pingBarEl.style.width = Math.min(34, Math.max(16, v - 10)) + "%";
     }, 2400);
 
-    // 5. WireGuard Volume Calculator (10,000 Toman / GB)
-    const wgNum = document.getElementById("wg-num");
-    const wgUnit = document.getElementById("wg-unit");
-    const wgLbl = document.getElementById("wg-lbl");
-    const wgBuy = document.getElementById("wg-buy");
+    // 5. WireGuard Configurator (Location + Volume)
+    let wgLoc = "ترکیه";
+    let wgGb = 20;
+    const wgPriceEl = document.getElementById("wg-price");
+    const wgSummaryEl = document.getElementById("wg-summary");
+    const wgLocTxt = document.getElementById("wg-loc-txt");
+    const wgGbTxt = document.getElementById("wg-gb-txt");
+    const wgBuyBtn = document.getElementById("wg-buy-btn");
+    const wgBtnTxt = document.getElementById("wg-btn-txt");
 
-    function setWg(gb) {
-      const kPrice = gb * 10;
-      const fullPrice = (gb * 10000).toLocaleString("en-US");
-      wgNum.textContent = kPrice;
-      wgUnit.textContent = `هزار تومان / ${gb} گیگ`;
-      wgLbl.textContent = `${gb} گیگابایت`;
-      const msg = `سلام، قصد خرید وایرگارد گیمینگ (سرور ترکیه/ایران) به حجم ${gb} گیگابایت (${fullPrice} تومان) را دارم.`;
-      wgBuy.href = `${SUPPORT_TG}?text=${encodeURIComponent(msg)}`;
+    function updateWg() {
+      const price = (wgGb * 10000).toLocaleString("en-US");
+      wgPriceEl.textContent = price;
+      wgSummaryEl.textContent = `${wgGb} گیگ • سرور ${wgLoc}`;
+      wgLocTxt.textContent = wgLoc;
+      wgGbTxt.textContent = `${wgGb} گیگابایت`;
+      wgBtnTxt.textContent = `سفارش ${wgGb} گیگ وایرگارد (${price} تومان)`;
+      const msg = `سلام، قصد خرید وایرگارد گیمینگ (سرور ${wgLoc}) به حجم ${wgGb} گیگابایت — مبلغ ${price} تومان را دارم.`;
+      wgBuyBtn.href = `${SUPPORT_TG}?text=${encodeURIComponent(msg)}`;
     }
-    document.querySelectorAll("#gb-row .gb-pill").forEach((btn) => {
+
+    document.querySelectorAll("#wg-loc-row .srv-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#gb-row .gb-pill").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#wg-loc-row .srv-opt").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        setWg(Number(btn.dataset.gb) || 20);
+        wgLoc = btn.dataset.loc;
+        updateWg();
       });
     });
-    setWg(20);
 
-    // 6. Games Marquee
-    const GAMES = [
-      { n: "PUBG MOBILE", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/3c8895a8ff87fb18d50ff17842511514d4200437/capsule_616x353.jpg" },
-      { n: "CALL OF DUTY", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/92ccb7361b211707481c2aed296790cbe323e578/capsule_616x353.jpg" },
-      { n: "eFOOTBALL", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/3d7cad698741287226458a67e9b8f3fede2ba154/capsule_616x353.jpg" },
-      { n: "EA FC 25", img: "https://cdn.akamai.steamstatic.com/steam/apps/2195250/header.jpg" },
-      { n: "COUNTER-STRIKE 2", img: "https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" },
-      { n: "APEX LEGENDS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/6cf04767652d703b6050da84b82cfb1194258d7d/header.jpg" }
-    ];
-    const gHtml = GAMES.map((g) => `<div class="g-card"><img src="${g.img}" alt="${g.n}" loading="lazy" referrerpolicy="no-referrer"><div class="g-cap mono">${g.n}</div></div>`).join("");
-    document.getElementById("games-track").innerHTML = gHtml + gHtml;
+    document.querySelectorAll("#wg-gb-row .gb-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#wg-gb-row .gb-opt").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        wgGb = Number(btn.dataset.gb) || 20;
+        updateWg();
+      });
+    });
+    updateWg();
 
-    // 7. Dynamic Latest Release from /api
+    // 6. Dynamic Latest Release from /api
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const proxyUrl = (u) => "/download?url=" + encodeURIComponent(u);
     const fmtSize = (b) => b ? (b / (1024 * 1024)).toFixed(1) + " MB" : "—";
